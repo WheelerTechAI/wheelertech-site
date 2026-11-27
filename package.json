@@ -3,5 +3,9 @@
   "version": "1.0.0",
   "scripts": {
     "build": "echo 'Static site, no build required'"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "html-validate": "^11.23.0"
   }
 }
