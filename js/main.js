@@ -76,6 +76,10 @@ document.querySelectorAll('.nav-links a').forEach(function (link) {
   }
 });
 
+document.querySelectorAll('[data-print-guide]').forEach(function (button) {
+  button.addEventListener('click', function () { window.print(); });
+});
+
 const form = document.getElementById('contact-form');
 const formSuccess = document.getElementById('form-success');
 const formError = document.getElementById('form-error');
