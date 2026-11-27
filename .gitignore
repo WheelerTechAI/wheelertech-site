@@ -4,3 +4,5 @@ node_modules/
 test-results/
 playwright-report/
 dist/
+# Numbered copies of generated build output are not source files.
+/dist [0-9]*/
