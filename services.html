@@ -13,33 +13,41 @@
   <link rel="icon" href="assets/images/favicon.png">
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <!-- NAV -->
-  <nav class="nav">
+  <nav class="nav" aria-label="Main navigation">
     <div class="container nav-inner">
       <a href="index.html" class="nav-logo">
-        <img src="assets/images/logo.png" alt="Wheeler Tech AI">
+        <img src="assets/images/logo.png" alt="" width="1000" height="300">
         <span class="nav-logo-text">Wheeler Tech <span>AI</span></span>
       </a>
-      <button class="nav-toggle" aria-label="Toggle navigation">
-        <span></span><span></span><span></span>
+      <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation">
+        <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
       </button>
-      <ul class="nav-links">
+      <ul class="nav-links" id="primary-navigation">
         <li class="nav-item-dropdown">
-          <a href="services.html">Services</a>
-          <ul class="nav-dropdown" role="menu">
-            <li><a href="services.html" role="menuitem">All Services</a></li>
-            <li><a href="claude-practice.html" role="menuitem">Our Claude Practice</a></li>
+          <div class="nav-service-trigger">
+            <a href="services.html">Services</a>
+            <button class="nav-dropdown-toggle" type="button" aria-label="Show service pages" aria-expanded="false" aria-controls="services-menu">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            </button>
+          </div>
+          <ul class="nav-dropdown" id="services-menu" hidden>
+            <li><a href="services.html">All Services</a></li>
+            <li><a href="claude-practice.html">Claude Practice</a></li>
           </ul>
         </li>
-        <li class="mobile-only"><a href="claude-practice.html" style="padding-left: 1.5rem; font-size: 0.88rem; color: var(--text-light);">Our Claude Practice</a></li>
+        <li class="mobile-only"><a href="claude-practice.html">Claude Practice</a></li>
+        <li><a href="resources.html">Resources</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="work.html">Work</a></li>
-        <li><a href="contact.html" class="nav-cta">Let's Talk</a></li>
+        <li><a href="contact.html" class="nav-cta">Request a Call</a></li>
       </ul>
     </div>
   </nav>
 
+  <main id="main-content" tabindex="-1">
   <!-- PAGE HERO -->
   <section class="page-hero">
     <div class="container">
@@ -125,6 +133,7 @@
   </section>
 
   <!-- FOOTER -->
+  </main>
   <footer class="footer">
     <div class="container">
       <div class="footer-inner">
@@ -158,6 +167,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>

@@ -13,33 +13,41 @@
   <link rel="icon" href="assets/images/favicon.png">
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <!-- NAV -->
-  <nav class="nav">
+  <nav class="nav" aria-label="Main navigation">
     <div class="container nav-inner">
       <a href="index.html" class="nav-logo">
-        <img src="assets/images/logo.png" alt="Wheeler Tech AI">
+        <img src="assets/images/logo.png" alt="" width="1000" height="300">
         <span class="nav-logo-text">Wheeler Tech <span>AI</span></span>
       </a>
-      <button class="nav-toggle" aria-label="Toggle navigation">
-        <span></span><span></span><span></span>
+      <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation">
+        <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
       </button>
-      <ul class="nav-links">
+      <ul class="nav-links" id="primary-navigation">
         <li class="nav-item-dropdown">
-          <a href="services.html">Services</a>
-          <ul class="nav-dropdown" role="menu">
-            <li><a href="services.html" role="menuitem">All Services</a></li>
-            <li><a href="claude-practice.html" role="menuitem">Our Claude Practice</a></li>
+          <div class="nav-service-trigger">
+            <a href="services.html">Services</a>
+            <button class="nav-dropdown-toggle" type="button" aria-label="Show service pages" aria-expanded="false" aria-controls="services-menu">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            </button>
+          </div>
+          <ul class="nav-dropdown" id="services-menu" hidden>
+            <li><a href="services.html">All Services</a></li>
+            <li><a href="claude-practice.html">Claude Practice</a></li>
           </ul>
         </li>
-        <li class="mobile-only"><a href="claude-practice.html" style="padding-left: 1.5rem; font-size: 0.88rem; color: var(--text-light);">Our Claude Practice</a></li>
+        <li class="mobile-only"><a href="claude-practice.html">Claude Practice</a></li>
+        <li><a href="resources.html">Resources</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="work.html">Work</a></li>
-        <li><a href="contact.html" class="nav-cta">Let's Talk</a></li>
+        <li><a href="contact.html" class="nav-cta">Request a Call</a></li>
       </ul>
     </div>
   </nav>
 
+  <main id="main-content" tabindex="-1">
   <!-- PAGE HERO -->
   <section class="page-hero">
     <div class="container">
@@ -72,67 +80,44 @@
         </div>
 
         <div class="form-card">
-          <div data-fs-success style="display:none;" class="form-success">
-            Thank you for reaching out. Bill will be in touch within one business day.
+          <div id="form-success" class="form-success" role="status" aria-live="polite" tabindex="-1" hidden>
+            <h2>Thank you for getting in touch.</h2>
+            <p>Your message was sent. Bill will respond within one business day to arrange a conversation.</p>
+            <a href="resources.html" class="tile-link">Explore the nonprofit AI guides</a>
           </div>
-          <div data-fs-error style="display:none; color:#b91c1c; margin-bottom:1rem; font-size:0.9rem;"></div>
+          <div id="form-error" class="form-error" role="alert" tabindex="-1" hidden></div>
 
-          <form id="contact-form">
-            <div class="form-row">
-              <div class="form-group">
-                <label for="first-name">First Name *</label>
-                <input type="text" id="first-name" name="first_name" required data-fs-field>
-                <span data-fs-error="first_name" style="color:#b91c1c; font-size:0.82rem;"></span>
-              </div>
-              <div class="form-group">
-                <label for="last-name">Last Name *</label>
-                <input type="text" id="last-name" name="last_name" required data-fs-field>
-                <span data-fs-error="last_name" style="color:#b91c1c; font-size:0.82rem;"></span>
-              </div>
+          <form id="contact-form" action="https://formspree.io/f/mrerkank" method="post">
+            <p class="form-intro">Fields marked with * are required. Please leave sensitive personal, donor, or client information out of your message.</p>
+            <input type="hidden" name="_subject" value="Wheeler Tech AI discovery call inquiry">
+            <div class="form-honeypot" aria-hidden="true">
+              <label for="website">Leave this field empty</label>
+              <input type="text" id="website" name="_gotcha" tabindex="-1" autocomplete="off">
             </div>
             <div class="form-group">
-              <label for="org">Organization Name *</label>
-              <input type="text" id="org" name="organization" required data-fs-field>
-              <span data-fs-error="organization" style="color:#b91c1c; font-size:0.82rem;"></span>
+              <label for="name">Your Name *</label>
+              <input type="text" id="name" name="name" autocomplete="name" maxlength="120" required>
             </div>
             <div class="form-group">
-              <label for="email">Email Address *</label>
-              <input type="email" id="email" name="email" required data-fs-field>
-              <span data-fs-error="email" style="color:#b91c1c; font-size:0.82rem;"></span>
+              <label for="email">Work Email *</label>
+              <input type="email" id="email" name="email" autocomplete="email" maxlength="254" spellcheck="false" required>
             </div>
             <div class="form-group">
-              <label for="phone">Phone Number (optional)</label>
-              <input type="tel" id="phone" name="phone">
+              <label for="org">Organization *</label>
+              <input type="text" id="org" name="organization" autocomplete="organization" maxlength="200" required>
             </div>
             <div class="form-group">
-              <label for="org-type">What best describes your organization? *</label>
-              <select id="org-type" name="org_type" required data-fs-field>
-                <option value="" disabled selected>Select one</option>
-                <option value="nonprofit">Nonprofit / Association</option>
-                <option value="genealogy">Genealogical Society</option>
-                <option value="government">Government Agency</option>
-                <option value="faith">Faith-Based Organization</option>
-                <option value="other">Other</option>
-              </select>
-              <span data-fs-error="org_type" style="color:#b91c1c; font-size:0.82rem;"></span>
+              <label for="message">What Would You Like Help With? *</label>
+              <textarea id="message" name="message" maxlength="5000" aria-describedby="message-help" required placeholder="For example, we want to introduce AI to our small nonprofit team…"></textarea>
+              <p id="message-help" class="form-help">A few sentences about your goals are enough. No project brief is needed.</p>
             </div>
             <div class="form-group">
-              <label for="message">What are you hoping to accomplish? *</label>
-              <textarea id="message" name="message" required data-fs-field placeholder="Tell us about your organization and what you'd like to achieve with AI..."></textarea>
-              <span data-fs-error="message" style="color:#b91c1c; font-size:0.82rem;"></span>
+              <label for="referral">How Did You Find Us? <span class="optional">(optional)</span></label>
+              <input type="text" id="referral" name="referral" maxlength="200" placeholder="For example, a colleague, LinkedIn, or a web search…">
             </div>
-            <div class="form-group">
-              <label for="referral">How did you hear about Wheeler Tech AI? (optional)</label>
-              <input type="text" id="referral" name="referral">
-            </div>
-            <button type="submit" class="btn btn-primary" style="width:100%;" data-fs-submit-btn>Send Message</button>
+            <p class="form-help">We use your details to respond to this inquiry. Sending a message does not subscribe you to marketing emails. Read our <a href="privacy.html">privacy notice</a>.</p>
+            <button type="submit" class="btn btn-primary form-submit">Request a Discovery Call</button>
           </form>
-
-          <script>
-            window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
-            formspree('initForm', { formElement: '#contact-form', formId: 'mrerkank' });
-          </script>
-          <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
         </div>
 
       </div>
@@ -140,6 +125,7 @@
   </section>
 
   <!-- FOOTER -->
+  </main>
   <footer class="footer">
     <div class="container">
       <div class="footer-inner">
@@ -173,6 +159,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>
