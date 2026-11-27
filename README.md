@@ -1,6 +1,6 @@
 # Wheeler Tech AI Website
 
-Static HTML, CSS, and JavaScript for [wheelertech.ai](https://wheelertech.ai/). Azure Static Web Apps deploys the repository root when `main` changes. No production build or JavaScript framework is required.
+Static HTML, CSS, and JavaScript for [wheelertech.ai](https://wheelertech.ai/). When `main` changes, CI validates the site and stages an allowlisted public artifact for Azure Static Web Apps. No bundler or JavaScript framework is required.
 
 ## Local Development
 
@@ -8,7 +8,7 @@ Use Node.js 22 or later. Install development dependencies with `npm ci`, then st
 
 - `npm test`: validate HTML and run metadata, local-link, asset, and routing checks.
 - `npm run test:browser`: run desktop, mobile, accessibility, contact, and analytics checks with Playwright. Contact and analytics requests are intercepted; tests do not send real inquiries.
-- `npm run build`: confirm the static site checks pass. Azure uploads the checked-in public files without a build step.
+- `npm run build`: run the static checks and copy public website files into the ignored deployment artifact directory. Azure uploads only that artifact, without dependencies, tests, or development documentation.
 
 Browser tests can use an installed Microsoft Edge. On other machines, install Playwright's Chromium with `npx playwright install chromium`, or set `PLAYWRIGHT_BROWSER_PATH` to an installed Chromium-based browser executable.
 

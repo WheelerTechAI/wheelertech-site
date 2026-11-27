@@ -2,7 +2,10 @@
   "name": "wheelertech-site",
   "version": "1.0.0",
   "scripts": {
-    "build": "echo 'Static site, no build required'"
+    "start": "node scripts/serve.mjs",
+    "test": "node --test tests/site.test.mjs",
+    "test:browser": "playwright test",
+    "build": "npm test && node scripts/build.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",

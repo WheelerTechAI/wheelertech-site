@@ -8,6 +8,12 @@
   const storageKey = 'wheelertech-analytics-consent';
   const maxPreferenceAge = 180 * 24 * 60 * 60 * 1000;
   const disableKey = 'ga-disable-' + measurementId;
+  const publicPaths = new Set([
+    '/', '/index.html', '/services.html', '/claude-practice.html', '/about.html',
+    '/work.html', '/contact.html', '/resources.html', '/missionreach-case-study.html',
+    '/nonprofit-ai-readiness-checklist.html', '/nonprofit-ai-acceptable-use-policy.html',
+    '/privacy.html', '/404.html'
+  ]);
   let consent = null;
   let initialized = false;
   let pageViewSent = false;
@@ -27,17 +33,19 @@
     return null;
   }
 
+  function safePagePath() {
+    return publicPaths.has(window.location.pathname) ? window.location.pathname : '/404.html';
+  }
+
   function safePageLocation() {
-    return window.location.origin + window.location.pathname;
+    return window.location.origin + safePagePath();
   }
 
   function safeReferrer() {
     if (!document.referrer) return '';
     try {
       const referrer = new URL(document.referrer);
-      return referrer.origin === window.location.origin
-        ? referrer.origin + referrer.pathname
-        : referrer.origin;
+      return referrer.origin;
     } catch {
       return '';
     }
@@ -59,7 +67,7 @@
     if (consent !== 'accepted' || !initialized || window[disableKey]) return;
     window.gtag('event', name, {
       page_location: safePageLocation(),
-      page_path: window.location.pathname,
+      page_path: safePagePath(),
       page_referrer: safeReferrer(),
       ...campaignParameters()
     });
@@ -144,6 +152,14 @@
       setBannerVisible(true);
       banner.querySelector('button').focus();
     });
+  });
+
+  window.addEventListener('storage', function (event) {
+    if (event.key !== storageKey && event.key !== null) return;
+    consent = readPreference();
+    if (consent === 'accepted') startAnalytics();
+    else stopAnalytics();
+    setBannerVisible(consent === null);
   });
 
   document.addEventListener('wheelertech:contact-success', function () { sendEvent('generate_lead'); });
